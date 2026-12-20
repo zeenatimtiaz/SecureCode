@@ -24,7 +24,6 @@ async function scanCode() {
     resultText.innerHTML =
         '<p class="loading-message">Analyzing your code...</p>';
 
-    // Select backend endpoint
     const endpoint = language;
 
     try {
@@ -45,18 +44,20 @@ async function scanCode() {
             throw new Error(data.error || "Scanning failed.");
         }
 
-        const vulnerabilities = data.vulnerabilities;
+        const vulnerabilities = data.vulnerabilities || [];
+        const syntaxErrors = data.syntax_errors || [];
 
-        // No vulnerabilities found
-        if (vulnerabilities.length === 0) {
+        // Check if no issues are found
+        if (vulnerabilities.length === 0 && syntaxErrors.length === 0) {
             resultText.innerHTML = `
                 <div class="success-result">
                     <div class="success-icon">✓</div>
-                    <h3>No Vulnerabilities Found!</h3>
-                    <p>Your code passed the available security checks.</p>
+                    <h3>No Issues Found!</h3>
+                    <p>Your code passed the available syntax and security checks.</p>
                 </div>
             `;
         } else {
+
             // Count vulnerabilities by severity
             const high = vulnerabilities.filter(
                 v => v.severity.toLowerCase() === "high"
@@ -73,7 +74,7 @@ async function scanCode() {
             let output = `
                 <div class="summary">
                     <div class="total-box">
-                        <h2>${vulnerabilities.length}</h2>
+                        <h2>${vulnerabilities.length + syntaxErrors.length}</h2>
                         <p>Total Issues</p>
                     </div>
 
@@ -92,38 +93,74 @@ async function scanCode() {
                         <p>Low</p>
                     </div>
                 </div>
-
-                <h3 class="issues-heading">
-                    Detected Vulnerabilities
-                </h3>
             `;
 
-            // Display each vulnerability
-            vulnerabilities.forEach(vulnerability => {
-                const severity =
-                    vulnerability.severity.toLowerCase();
-
+            // Display syntax errors
+            if (syntaxErrors.length > 0) {
                 output += `
-                    <div class="vulnerability">
-                        <div class="vulnerability-top">
-                            <h4>${vulnerability.issue}</h4>
-
-                            <span class="severity-badge ${severity}">
-                                ${vulnerability.severity}
-                            </span>
-                        </div>
-
-                        <p class="line-number">
-                            <span>Line Number:</span>
-                            ${vulnerability.line}
-                        </p>
-
-                        <p class="description">
-                            ${vulnerability.description}
-                        </p>
-                    </div>
+                    <h3 class="issues-heading">
+                        Syntax Errors (${syntaxErrors.length})
+                    </h3>
                 `;
-            });
+
+                syntaxErrors.forEach(error => {
+                    output += `
+                        <div class="vulnerability">
+                            <div class="vulnerability-top">
+                                <h4>${error.issue}</h4>
+
+                                <span class="severity-badge">
+                                    ${error.severity}
+                                </span>
+                            </div>
+
+                            <p class="line-number">
+                                <span>Line Number:</span>
+                                ${error.line ?? "Not available"}
+                            </p>
+
+                            <p class="description">
+                                ${error.description}
+                            </p>
+                        </div>
+                    `;
+                });
+            }
+
+            // Display security vulnerabilities
+            if (vulnerabilities.length > 0) {
+                output += `
+                    <h3 class="issues-heading">
+                        Security Vulnerabilities (${vulnerabilities.length})
+                    </h3>
+                `;
+
+                vulnerabilities.forEach(vulnerability => {
+                    const severity =
+                        vulnerability.severity.toLowerCase();
+
+                    output += `
+                        <div class="vulnerability">
+                            <div class="vulnerability-top">
+                                <h4>${vulnerability.issue}</h4>
+
+                                <span class="severity-badge ${severity}">
+                                    ${vulnerability.severity}
+                                </span>
+                            </div>
+
+                            <p class="line-number">
+                                <span>Line Number:</span>
+                                ${vulnerability.line}
+                            </p>
+
+                            <p class="description">
+                                ${vulnerability.description}
+                            </p>
+                        </div>
+                    `;
+                });
+            }
 
             resultText.innerHTML = output;
         }

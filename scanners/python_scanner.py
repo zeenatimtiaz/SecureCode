@@ -1,5 +1,6 @@
 
 import re
+import ast
 
 def scan_python_code(code):
 
@@ -37,3 +38,16 @@ def scan_python_code(code):
             })
 
     return vulnerabilities
+
+def check_python_syntax(code):
+    try:
+        ast.parse(code)
+        return []
+
+    except SyntaxError as error:
+        return [{
+            "line": error.lineno,
+            "issue": "Python Syntax Error",
+            "severity": "Error",
+            "description": error.msg
+        }]
