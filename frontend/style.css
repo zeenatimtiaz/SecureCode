@@ -1,0 +1,480 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080d19;
+    color: #f1f5f9;
+    min-height: 100vh;
+}
+
+/* Navbar */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #0d1424;
+    border-bottom: 1px solid #1e293b;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo h2 {
+    font-size: 24px;
+    letter-spacing: 0.5px;
+}
+
+.logo h2 span {
+    color: #38bdf8;
+}
+
+.shield {
+    font-size: 27px;
+}
+
+.nav-status {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+/* Main section */
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 55px 25px;
+}
+
+/* Hero */
+
+.hero {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.tag {
+    display: inline-block;
+    color: #38bdf8;
+    border: 1px solid #164e63;
+    background: #0c2435;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    line-height: 1.3;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #38bdf8;
+}
+
+.hero p {
+    color: #94a3b8;
+    line-height: 1.7;
+    max-width: 600px;
+    margin: auto;
+    font-size: 15px;
+}
+
+/* Scanner card */
+
+.scanner {
+    background: #111b2e;
+    max-width: 850px;
+    margin: auto;
+    padding: 35px;
+    border: 1px solid #26364f;
+    border-radius: 15px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+}
+
+.section-heading,
+.results-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-heading h2,
+.results-heading h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.section-heading p,
+.results-heading p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.scan-icon,
+.result-icon {
+    color: #38bdf8;
+    font-size: 25px;
+    background: #0c2435;
+    padding: 10px 14px;
+    border-radius: 10px;
+}
+
+/* Form */
+
+label {
+    display: block;
+    margin: 20px 0 10px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #e2e8f0;
+}
+
+select {
+    width: 100%;
+    padding: 14px;
+    background: #080d19;
+    color: white;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+select:focus,
+textarea:focus {
+    border-color: #38bdf8;
+}
+
+/* Code editor */
+
+.editor-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.editor-heading span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.editor {
+    background: #080d19;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.editor-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    background: #172338;
+    border-bottom: 1px solid #334155;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.window-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.window-dots span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #64748b;
+}
+
+.window-dots span:first-child {
+    background: #f87171;
+}
+
+.window-dots span:nth-child(2) {
+    background: #facc15;
+}
+
+.window-dots span:nth-child(3) {
+    background: #4ade80;
+}
+
+.editor-label {
+    margin-left: auto;
+    color: #38bdf8;
+}
+
+textarea {
+    width: 100%;
+    height: 250px;
+    padding: 20px;
+    background: transparent;
+    color: #dbeafe;
+    border: none;
+    outline: none;
+    resize: vertical;
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Scan button */
+
+button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 15px;
+    background: linear-gradient(90deg, #0284c7, #2563eb);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(14, 165, 233, 0.25);
+}
+
+button span {
+    margin-right: 8px;
+    font-size: 20px;
+}
+
+/* Results */
+
+#results {
+    margin-top: 30px;
+    padding: 22px;
+    background: #080d19;
+    border: 1px solid #26364f;
+    border-radius: 10px;
+}
+
+.results-heading {
+    margin-bottom: 15px;
+}
+
+#resultText {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 35px 10px 10px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* Responsive design */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 18px 20px;
+    }
+
+    main {
+        padding: 35px 15px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .scanner {
+        padding: 22px 17px;
+    }
+
+    .section-heading h2 {
+        font-size: 19px;
+    }
+}
+
+/* Vulnerability summary */
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.total-box,
+.severity-box {
+    padding: 17px 10px;
+    background: #111b2e;
+    border: 1px solid #26364f;
+    border-radius: 9px;
+    text-align: center;
+}
+
+.total-box h2,
+.severity-box h2 {
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.total-box h2 {
+    color: #38bdf8;
+}
+
+.severity-box p,
+.total-box p {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.high h2 {
+    color: #f87171;
+}
+
+.medium h2 {
+    color: #fbbf24;
+}
+
+.low h2 {
+    color: #4ade80;
+}
+
+.issues-heading {
+    margin: 25px 0 15px;
+    color: #e2e8f0;
+}
+
+/* Vulnerability cards */
+
+.vulnerability {
+    background: #111b2e;
+    border: 1px solid #26364f;
+    border-left: 4px solid #f87171;
+    border-radius: 9px;
+    padding: 18px;
+    margin-bottom: 13px;
+}
+
+.vulnerability-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.vulnerability h4 {
+    color: #f1f5f9;
+    font-size: 15px;
+}
+
+.severity-badge {
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.severity-badge.high {
+    color: #f87171;
+    background: #451a1a;
+}
+
+.severity-badge.medium {
+    color: #fbbf24;
+    background: #422d0b;
+}
+
+.severity-badge.low {
+    color: #4ade80;
+    background: #123322;
+}
+
+.line-number {
+    color: #38bdf8;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.line-number span {
+    color: #94a3b8;
+}
+
+.description {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Success and error messages */
+
+.success-result {
+    text-align: center;
+    padding: 25px 10px;
+}
+
+.success-icon {
+    font-size: 35px;
+    color: #4ade80;
+    margin-bottom: 10px;
+}
+
+.success-result h3 {
+    color: #4ade80;
+    margin-bottom: 10px;
+}
+
+.success-result p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.error-message {
+    color: #f87171;
+}
+
+.loading-message {
+    color: #38bdf8;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+    .summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .vulnerability-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

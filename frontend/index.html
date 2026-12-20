@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureCode | Code Security Scanner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <span class="shield">🛡️</span>
+            <h2>Secure<span>Code</span></h2>
+        </div>
+        <div class="nav-status">
+            <span class="status-dot"></span>
+            Scanner Online
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <span class="tag">CODE SECURITY ANALYSIS</span>
+            <h1>Secure Your Code.<br><span>Protect Your Future.</span></h1>
+            <p>
+                Analyze your source code and identify potential security
+                vulnerabilities before they become threats.
+            </p>
+        </section>
+
+        <section class="scanner">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Code Scanner</h2>
+                    <p>Configure your scan and analyze your source code.</p>
+                </div>
+                <span class="scan-icon">⌘</span>
+            </div>
+
+            <label for="language">Programming Language</label>
+
+            <select id="language">
+                <option value="python">Python</option>
+                <option value="c">C</option>
+                <option value="cpp">C++</option>
+                <option value="javascript">JavaScript</option>
+                <option value="java">Java</option>
+                <option value="php">PHP</option>
+            </select>
+
+            <div class="editor-heading">
+                <label for="code">Source Code</label>
+                <span>Paste your code below</span>
+            </div>
+
+            <div class="editor">
+                <div class="editor-top">
+                    <div class="window-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <span>code-editor</span>
+                    <span class="editor-label">SOURCE</span>
+                </div>
+
+                <textarea
+                    id="code"
+                    placeholder="// Paste your source code here..."
+                    spellcheck="false"
+                ></textarea>
+            </div>
+
+            <button id="scanButton" onclick="scanCode()">
+                <span>⌕</span> Scan Code
+            </button>
+
+            <div id="results">
+                <div class="results-heading">
+                    <div>
+                        <h2>Scan Results</h2>
+                        <p>Security analysis report</p>
+                    </div>
+                    <span class="result-icon">✦</span>
+                </div>
+
+                <p id="resultText">Your scan results will appear here.</p>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>© 2026 SecureCode. Code smarter. Code safer.</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
